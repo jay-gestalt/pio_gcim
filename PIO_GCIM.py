@@ -13,6 +13,316 @@ st.title("🤖 Agentic-AI Powered Market Planning Hub")
 
 ##############################################################################
 
+# def apply_button_hover_active():
+#     st.markdown(f"""
+#         <style>
+#         /* Default Button */
+#         .stButton > button {{
+#             background-color: white !important;
+#             color: black !important;
+#             border: 2px solid #ccc !important;
+#             border-radius: 6px !important;
+#             padding: 10px 16px !important;
+#             font-weight: 500 !important;
+#             transition: all 0.3s ease !important;
+#         }}
+
+#         /* Hover Effect */
+#         .stButton > button:hover {{
+#             background-color: #007BFF !important;  /* Blue */
+#             color: white !important;
+#             border-color: #007BFF !important;
+#             transform: translateY(-2px) !important; /* subtle lift */
+#             box-shadow: 0 4px 8px rgba(0,0,0,0.2) !important;
+#         }}
+
+#         /* Active / Clicked */
+#         .stButton > button:focus,
+#         .stButton > button:active {{
+#             background-color: #28a745 !important;  /* Green */
+#             color: white !important;
+#             border-color: #28a745 !important;
+#             box-shadow: 0 0 0 3px rgba(40, 167, 69, 0.3) !important;
+#         }}
+#         </style>
+#     """, unsafe_allow_html=True)
+
+# def apply_button_hover_active():
+#     st.markdown(f"""
+#         <style>
+#         /* Default Button */
+#         .stButton > button {{
+#             background-color: white !important;
+#             color: black !important;
+#             border: 2px solid #ccc !important;
+#             border-radius: 6px !important;
+#             padding: 10px 16px !important;
+#             font-weight: 500 !important;
+#             transition: all 0.3s ease !important;
+#         }}
+
+#         /* Hover Effect */
+#         .stButton > button:hover {{
+#             background-color: #141E51 !important;  /* Deep Blue */
+#             color: white !important;
+#             border-color: #141E51 !important;
+#             transform: translateY(-2px) !important; /* subtle lift */
+#             box-shadow: 0 4px 8px rgba(0,0,0,0.2) !important;
+#         }}
+
+#         /* Active / Clicked State */
+#         .stButton > button:focus,
+#         .stButton > button:active {{
+#             background-color: #ff6b2e !important;  /* Orange */
+#             color: #141E51 !important;  /* Deep Blue text */
+#             border-color: #ff6b2e !important;
+#             box-shadow: 0 0 0 3px rgba(20, 30, 81, 0.5) !important; /* Glow in Deep Blue */
+#         }}
+#         </style>
+#     """, unsafe_allow_html=True)
+
+def apply_button_hover_active():
+    st.markdown(f"""
+        <style>
+        /* Default Button */
+        .stButton > button {{
+            background-color: white !important;
+            color: black !important;
+            border: 2px solid #ccc !important;
+            border-radius: 6px !important;
+            padding: 10px 16px !important;
+            font-weight: 500 !important;
+            transition: all 0.2s ease !important;
+        }}
+
+        /* Hover Effect */
+        .stButton > button:hover {{
+            background-color: #141E51 !important;  /* Deep Blue */
+            color: white !important;
+            border-color: #141E51 !important;
+            transform: translateY(-2px) scale(1.02) !important; /* lifted & slightly bigger */
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2) !important;
+        }}
+
+        /* Active / Clicked State */
+        .stButton > button:focus,
+        .stButton > button:active {{
+            background-color: #ff6b2e !important;  /* Orange */
+            color: #141E51 !important;  /* Deep Blue text */
+            border-color: #ff6b2e !important;
+            transform: translateY(2px) scale(0.97) !important; /* pressed in & slightly smaller */
+            box-shadow: 0 2px 4px rgba(20, 30, 81, 0.3) !important; /* smaller shadow */
+            outline: none !important;
+        }}
+        </style>
+    """, unsafe_allow_html=True)
+
+
+import os
+import base64
+def get_base64_image(image_path):
+    """Convert image to base64 for embedding in HTML"""
+    try:
+        if os.path.exists(image_path):
+            with open(image_path, "rb") as img_file:
+                return base64.b64encode(img_file.read()).decode()
+        else:
+            st.warning(f"Logo file not found at: {image_path}")
+            return None
+    except Exception as e:
+        st.error(f"Error loading image: {e}")
+        return None
+
+def display_logo():
+    """Display logo in top-left corner"""
+    logo_path = "img/logo.png"
+    logo_base64 = get_base64_image(logo_path)
+    
+    if logo_base64:
+        st.markdown(
+            f"""
+            <style>
+            .logo-container {{
+                position: fixed !important;
+                top: 70px !important;
+                left: 20px !important;
+                z-index: 9999 !important;
+                background: transparent !important;   /* fully clear */
+                padding: 8px !important;
+                border-radius: 8px !important;
+                box-shadow: none !important;          /* remove shadow */
+                backdrop-filter: none !important;     /* no blur effect */
+                border: none !important;              /* remove border */
+                transform: translateZ(0) !important;
+                will-change: transform !important;
+            }}
+            .logo-container img {{
+                display: block !important;
+                max-width: 80px !important;
+                height: auto !important;
+            }}
+            # /* Override Streamlit's default styles */
+            # .main > div {{
+            #     padding-top: 1rem !important;
+            # }}
+            </style>
+            <div class="logo-container">
+                <img src="data:image/png;base64,{logo_base64}" width="80" alt="Logo">
+            </div>
+            """,
+            unsafe_allow_html=True
+        )
+
+##logo -param
+def get_base64_image(image_path):
+    """Convert image to base64 for embedding in HTML"""
+    try:
+        if os.path.exists(image_path):
+            with open(image_path, "rb") as img_file:
+                return base64.b64encode(img_file.read()).decode()
+        else:
+            st.warning(f"Logo file not found at: {image_path}")
+            return None
+    except Exception as e:
+        st.error(f"Error loading image: {e}")
+        return None
+
+def display_logo(
+    logo_path="img/logo.png",
+    position="top-left",
+    top=70,
+    left=20,
+    right=None,
+    bottom=None,
+    width=80,
+    height="auto",
+    z_index=9999,
+    background="rgba(255, 255, 255, 0.95)",
+    padding=8,
+    border_radius=8,
+    shadow="0 4px 12px rgba(0,0,0,0.15)",
+    blur=True,
+    border="1px solid rgba(255,255,255,0.2)",
+    custom_css="",
+    container_id="logo-container"
+):
+    """
+    Display logo with flexible positioning and styling options
+    
+    Parameters:
+    -----------
+    logo_path : str
+        Path to the logo image file
+    position : str
+        Predefined positions: "top-left", "top-right", "bottom-left", "bottom-right", "center-top", "center-bottom", "custom"
+    top, left, right, bottom : int or None
+        Custom positioning values in pixels (used with position="custom")
+    width : int
+        Logo width in pixels
+    height : str or int
+        Logo height ("auto" for automatic or pixels)
+    z_index : int
+        CSS z-index value
+    background : str
+        CSS background color/gradient
+    padding : int
+        Padding around logo in pixels
+    border_radius : int
+        Border radius in pixels
+    shadow : str
+        CSS box-shadow value
+    blur : bool
+        Enable backdrop filter blur
+    border : str
+        CSS border value
+    custom_css : str
+        Additional custom CSS for the container
+    container_id : str
+        Unique ID for the logo container
+    """
+    
+    logo_base64 = get_base64_image(logo_path)
+    
+    if not logo_base64:
+        return
+    
+    # Predefined position mappings
+    position_styles = {
+        "top-left": f"top: {top}px !important; left: {left}px !important;",
+        "top-right": f"top: {top}px !important; right: {right if right is not None else 20}px !important;",
+        "bottom-left": f"bottom: {bottom if bottom is not None else 20}px !important; left: {left}px !important;",
+        "bottom-right": f"bottom: {bottom if bottom is not None else 20}px !important; right: {right if right is not None else 20}px !important;",
+        "center-top": f"top: {top}px !important; left: 50% !important; transform: translateX(-50%) translateZ(0) !important;",
+        "center-bottom": f"bottom: {bottom if bottom is not None else 20}px !important; left: 50% !important; transform: translateX(-50%) translateZ(0) !important;",
+        "custom": f"top: {top}px !important; left: {left}px !important; right: {right}px !important; bottom: {bottom}px !important;" if all(v is not None for v in [top, left, right, bottom]) else f"top: {top if top is not None else 'auto'}{'px' if top is not None else ''} !important; left: {left if left is not None else 'auto'}{'px' if left is not None else ''} !important; right: {right if right is not None else 'auto'}{'px' if right is not None else ''} !important; bottom: {bottom if bottom is not None else 'auto'}{'px' if bottom is not None else ''} !important;"
+    }
+    
+    # Get position style
+    pos_style = position_styles.get(position, position_styles["top-left"])
+    
+    # Backdrop filter
+    backdrop_filter = "backdrop-filter: blur(10px) !important;" if blur else ""
+    
+    # Height handling
+    height_value = f"{height}px" if isinstance(height, int) else height
+    
+    st.markdown(
+        f"""
+        <style>
+        .{container_id} {{
+            position: fixed !important;
+            {pos_style}
+            z-index: {z_index} !important;
+            background: {background} !important;
+            padding: {padding}px !important;
+            border-radius: {border_radius}px !important;
+            box-shadow: {shadow} !important;
+            {backdrop_filter}
+            border: {border} !important;
+            will-change: transform !important;
+            {custom_css}
+        }}
+        .{container_id} img {{
+            display: block !important;
+            max-width: {width}px !important;
+            height: {height_value} !important;
+            object-fit: contain !important;
+        }}
+        # /* Override Streamlit's default styles */     
+        # .main > div {{
+        #     padding-top: 1rem !important;
+        # }}
+        </style>
+        <div class="{container_id}">
+            <img src="data:image/png;base64,{logo_base64}" width="{width}" alt="Logo">
+        </div>
+        """,
+        unsafe_allow_html=True
+    )
+
+
+##
+# display_logo()
+display_logo(
+    logo_path="img/logo_white.jpg",
+    position="bottom-right",
+    top=70,
+    left=20,
+    right=None,
+    bottom=None,
+    width=120,
+    height="auto",
+    z_index=9999,
+    background="rgba(255, 255, 255, 0.95)",
+    padding=8,
+    border_radius=8,
+    shadow="0 4px 12px rgba(0,0,0,0.15)",
+    blur=True,
+    border="1px solid rgba(255,255,255,0.2)",
+    custom_css="",
+    container_id="logo-container"
+)
+apply_button_hover_active()
 
 #############################################################################
 # Workflow steps
@@ -46,6 +356,7 @@ if st.session_state.selected_step is not None:
     if step_idx == 0:
 
         with st.expander("**📥 Data Aggregator Agent**"):
+            
             
             st.markdown(
                         "<h3 style='font-weight:bold; color:#1f77b4;'>📥 Data Aggregator Agent</h3>",unsafe_allow_html=True)
