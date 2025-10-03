@@ -5,6 +5,8 @@ import seaborn as sns
 import matplotlib.pyplot as plt
 from sklearn.preprocessing import LabelEncoder
 from streamlit.components.v1 import html
+import os
+import base64
 
 # App Title
 st.set_page_config(layout="wide")
@@ -50,8 +52,7 @@ def apply_button_hover_active():
     """, unsafe_allow_html=True)
 
 
-import os
-import base64
+
 def get_base64_image(image_path):
     """Convert image to base64 for embedding in HTML"""
     try:
@@ -194,7 +195,42 @@ def display_logo(
     )
 
 
-##
+def apply_expander_styling():
+    """
+    Applies global CSS styling to all Streamlit expanders in the app.
+    This must be called once at the top of your script (before any expanders).
+    It overrides default styles with !important for reliability.
+    """
+    st.markdown("""
+    <style>
+    details {
+        background-color: white !important;
+    }
+    summary {
+        color: black !important;
+        background-color: white !important;
+        cursor: pointer;
+    }
+    summary:hover {
+        background-color: #141E51 !important;
+        color: white !important;
+    }
+    details[open] summary {
+        background-color: #ff6b2e !important;
+        color: #141E51 !important;
+        box-shadow: 0 0 10px #141E51 !important;  /* Glowing outline */
+        outline: none !important;  /* Remove default outline if needed */
+    }
+    /* Optional: Style the expanded content for consistency */
+    details[open] {
+        background-color: white !important;
+        border: 1px solid #ff6b2e !important;  /* Subtle border to match expanded state */
+    }
+    </style>
+    """, unsafe_allow_html=True)
+
+####    
+## Apply Custom Styled Functions 
 display_logo(
     logo_path="img/logo_white.jpg",
     position="bottom-right",
@@ -215,7 +251,7 @@ display_logo(
     # container_id="logo-container"
 )
 apply_button_hover_active()
-
+apply_expander_styling()
 #############################################################################
 # Workflow steps
 workflow_steps = [
