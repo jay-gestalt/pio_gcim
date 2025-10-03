@@ -13,74 +13,6 @@ st.title("🤖 Agentic-AI Powered Market Planning Hub")
 
 ##############################################################################
 
-# def apply_button_hover_active():
-#     st.markdown(f"""
-#         <style>
-#         /* Default Button */
-#         .stButton > button {{
-#             background-color: white !important;
-#             color: black !important;
-#             border: 2px solid #ccc !important;
-#             border-radius: 6px !important;
-#             padding: 10px 16px !important;
-#             font-weight: 500 !important;
-#             transition: all 0.3s ease !important;
-#         }}
-
-#         /* Hover Effect */
-#         .stButton > button:hover {{
-#             background-color: #007BFF !important;  /* Blue */
-#             color: white !important;
-#             border-color: #007BFF !important;
-#             transform: translateY(-2px) !important; /* subtle lift */
-#             box-shadow: 0 4px 8px rgba(0,0,0,0.2) !important;
-#         }}
-
-#         /* Active / Clicked */
-#         .stButton > button:focus,
-#         .stButton > button:active {{
-#             background-color: #28a745 !important;  /* Green */
-#             color: white !important;
-#             border-color: #28a745 !important;
-#             box-shadow: 0 0 0 3px rgba(40, 167, 69, 0.3) !important;
-#         }}
-#         </style>
-#     """, unsafe_allow_html=True)
-
-# def apply_button_hover_active():
-#     st.markdown(f"""
-#         <style>
-#         /* Default Button */
-#         .stButton > button {{
-#             background-color: white !important;
-#             color: black !important;
-#             border: 2px solid #ccc !important;
-#             border-radius: 6px !important;
-#             padding: 10px 16px !important;
-#             font-weight: 500 !important;
-#             transition: all 0.3s ease !important;
-#         }}
-
-#         /* Hover Effect */
-#         .stButton > button:hover {{
-#             background-color: #141E51 !important;  /* Deep Blue */
-#             color: white !important;
-#             border-color: #141E51 !important;
-#             transform: translateY(-2px) !important; /* subtle lift */
-#             box-shadow: 0 4px 8px rgba(0,0,0,0.2) !important;
-#         }}
-
-#         /* Active / Clicked State */
-#         .stButton > button:focus,
-#         .stButton > button:active {{
-#             background-color: #ff6b2e !important;  /* Orange */
-#             color: #141E51 !important;  /* Deep Blue text */
-#             border-color: #ff6b2e !important;
-#             box-shadow: 0 0 0 3px rgba(20, 30, 81, 0.5) !important; /* Glow in Deep Blue */
-#         }}
-#         </style>
-#     """, unsafe_allow_html=True)
-
 def apply_button_hover_active():
     st.markdown(f"""
         <style>
@@ -133,45 +65,6 @@ def get_base64_image(image_path):
         st.error(f"Error loading image: {e}")
         return None
 
-def display_logo():
-    """Display logo in top-left corner"""
-    logo_path = "img/logo.png"
-    logo_base64 = get_base64_image(logo_path)
-    
-    if logo_base64:
-        st.markdown(
-            f"""
-            <style>
-            .logo-container {{
-                position: fixed !important;
-                top: 70px !important;
-                left: 20px !important;
-                z-index: 9999 !important;
-                background: transparent !important;   /* fully clear */
-                padding: 8px !important;
-                border-radius: 8px !important;
-                box-shadow: none !important;          /* remove shadow */
-                backdrop-filter: none !important;     /* no blur effect */
-                border: none !important;              /* remove border */
-                transform: translateZ(0) !important;
-                will-change: transform !important;
-            }}
-            .logo-container img {{
-                display: block !important;
-                max-width: 80px !important;
-                height: auto !important;
-            }}
-            # /* Override Streamlit's default styles */
-            # .main > div {{
-            #     padding-top: 1rem !important;
-            # }}
-            </style>
-            <div class="logo-container">
-                <img src="data:image/png;base64,{logo_base64}" width="80" alt="Logo">
-            </div>
-            """,
-            unsafe_allow_html=True
-        )
 
 ##logo -param
 def get_base64_image(image_path):
@@ -302,25 +195,24 @@ def display_logo(
 
 
 ##
-# display_logo()
 display_logo(
     logo_path="img/logo_white.jpg",
     position="bottom-right",
-    top=70,
-    left=20,
-    right=None,
-    bottom=None,
+    # top=70,
+    # left=20,
+    # right=None,
+    # bottom=None,
     width=120,
     height="auto",
-    z_index=9999,
-    background="rgba(255, 255, 255, 0.95)",
-    padding=8,
-    border_radius=8,
-    shadow="0 4px 12px rgba(0,0,0,0.15)",
-    blur=True,
-    border="1px solid rgba(255,255,255,0.2)",
-    custom_css="",
-    container_id="logo-container"
+    # z_index=9999,
+    # background="rgba(255, 255, 255, 0.95)",
+    # padding=8,
+    # border_radius=8,
+    # shadow="0 4px 12px rgba(0,0,0,0.15)",
+    # blur=True,
+    # border="1px solid rgba(255,255,255,0.2)",
+    # custom_css="",
+    # container_id="logo-container"
 )
 apply_button_hover_active()
 
